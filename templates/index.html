@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator LB0726</title>
+    <meta name="description" content="A modern, elegant calculator built with Flask.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <div class="calculator" id="calculator">
+            <div class="calculator-header">
+                <span class="logo">⚡</span>
+                <span class="title">Kalkulator LB0726</span>
+            </div>
+
+            <div class="display-container">
+                <div class="expression" id="expression"></div>
+                <div class="display" id="display">0</div>
+            </div>
+
+            <div class="buttons-grid">
+                <button class="btn btn-clear" id="btn-clear" data-action="clear">AC</button>
+                <button class="btn btn-secondary" id="btn-backspace" data-action="backspace">⌫</button>
+                <button class="btn btn-secondary" id="btn-parens" data-action="parentheses">()</button>
+                <button class="btn btn-operator" id="btn-divide" data-action="operator" data-value="/">÷</button>
+
+                <button class="btn btn-number" id="btn-7" data-action="number" data-value="7">7</button>
+                <button class="btn btn-number" id="btn-8" data-action="number" data-value="8">8</button>
+                <button class="btn btn-number" id="btn-9" data-action="number" data-value="9">9</button>
+                <button class="btn btn-operator" id="btn-multiply" data-action="operator" data-value="*">×</button>
+
+                <button class="btn btn-number" id="btn-4" data-action="number" data-value="4">4</button>
+                <button class="btn btn-number" id="btn-5" data-action="number" data-value="5">5</button>
+                <button class="btn btn-number" id="btn-6" data-action="number" data-value="6">6</button>
+                <button class="btn btn-operator" id="btn-subtract" data-action="operator" data-value="-">−</button>
+
+                <button class="btn btn-number" id="btn-1" data-action="number" data-value="1">1</button>
+                <button class="btn btn-number" id="btn-2" data-action="number" data-value="2">2</button>
+                <button class="btn btn-number" id="btn-3" data-action="number" data-value="3">3</button>
+                <button class="btn btn-operator" id="btn-add" data-action="operator" data-value="+">+</button>
+
+                <button class="btn btn-number btn-zero" id="btn-0" data-action="number" data-value="0">0</button>
+                <button class="btn btn-number" id="btn-decimal" data-action="decimal" data-value=".">.</button>
+                <button class="btn btn-equals" id="btn-equals" data-action="equals">=</button>
+            </div>
+
+            <div class="history-section" id="history-section">
+                <div class="history-header">
+                    <span>History</span>
+                    <button class="history-clear-btn" id="history-clear">Clear</button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <div class="history-empty">No calculations yet</div>
+                </div>
+            </div>
+
+            <button class="history-toggle" id="history-toggle">
+                <span class="history-icon">📜</span> History
+            </button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
